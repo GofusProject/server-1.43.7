@@ -648,8 +648,7 @@ public class Player {
         perso.emotes.add(1);
 
         perso._sorts = Constant.getStartSorts(classe);
-        for (int a = 1; a <= perso.getLevel(); a++)
-            Constant.onLevelUpSpells(perso, a);
+        Constant.onLevelUpSpells(perso, 1, perso.getLevel());
         perso._sortsPlaces = Constant.getStartSortsPlaces(classe);
 
         SocketManager.GAME_SEND_WELCOME(perso);
@@ -3094,6 +3093,7 @@ public class Player {
     public boolean levelUp(boolean send, boolean addXp) {
         if (this.getLevel() == World.world.getExpLevelSize())
             return false;
+        int oldLevel = this.level;
         this.level++;
         _capital += 5;
         _spellPts++;
@@ -3103,7 +3103,7 @@ public class Player {
             this.getStats().addOneStat(EffectConstant.STATS_ADD_PA, 1);
         if (this.getLevel() == 200)
             this.getStats().addOneStat(EffectConstant.STATS_ADD_PM, 1);
-        Constant.onLevelUpSpells(this, this.getLevel());
+        Constant.onLevelUpSpells(this, oldLevel, this.getLevel());
         if (addXp)
             this.exp = World.world.getExpLevel(this.getLevel()).perso;
         if (send && isOnline) {
@@ -7071,8 +7071,7 @@ public class Player {
         //this.sendMessage("Ajouts des sort de la nouvelle classe");
         //on ajoute les nouveau sort
         _sorts = Constant.getStartSorts(classetochange);
-        for (int a = 1; a <= this.getLevel(); a++)
-            Constant.onLevelUpSpells(this, a);
+        Constant.onLevelUpSpells(this, 1, this.getLevel());
         _sortsPlaces = Constant.getStartSortsPlaces(classetochange);
 
 
@@ -7138,9 +7137,7 @@ public class Player {
         //Clase = Mundo.getClase(ClaseID);
         SocketManager.GAME_SEND_AC_CHANGE_CLASSE(this, getClasse());
         this._sorts = Constant.getStartSorts(classe);
-        for (int a = 1; a <= this.getLevel(); a++) {
-            Constant.onLevelUpSpells(this, a);
-        }
+        Constant.onLevelUpSpells(this, 1, this.getLevel());
         this._sortsPlaces = Constant.getStartSortsPlaces(classe);
         /*int spellpoints = 0;
         for(int i = 2; i < 201; i++)

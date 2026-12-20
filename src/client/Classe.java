@@ -1,6 +1,8 @@
 package client;
 
 import fight.spells.EffectConstant;
+import fight.spells.SpellGrade;
+import game.world.World;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -146,6 +148,26 @@ public class Classe
         }
     });
     return loop.get();
+    }
+
+    public HashMap<Integer, SpellGrade> getStartSorts() {
+        HashMap<Integer, SpellGrade> start = new HashMap<Integer, SpellGrade>();
+        this._sorts.forEach((spellId, level) -> {
+            if (level == 1) {
+                fight.spells.Spell spell = World.world.getSort(spellId);
+                SpellGrade grade = spell == null ? null : spell.getStatsByLevel(1);
+                if (grade != null)
+                    start.put(spellId, grade);
+            }
+        });
+        return start;
+    }
+
+    public void learnSpellsBetween(Player perso, int oldLevel, int newLevel) {
+        this._sorts.forEach((spellId, level) -> {
+            if (level > oldLevel && level <= newLevel && !perso.hasSpell(spellId))
+                perso.learnSpell(spellId, 1, true, false, false);
+        });
     }
 
     public int getGfxs(int index)
