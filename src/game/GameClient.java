@@ -9124,7 +9124,9 @@ public class GameClient {
     }
 
     private void forgetSpell(String packet) {
-        if (this.player.getExchangeAction() == null || this.player.getExchangeAction().getType() != ExchangeAction.FORGETTING_SPELL)
+        if (this.player.getFight() != null
+            || (this.player.getExchangeAction() != null
+                && this.player.getExchangeAction().getType() != ExchangeAction.FORGETTING_SPELL))
             return;
         int id = Integer.parseInt(packet.substring(2));
         if(id == -1)
