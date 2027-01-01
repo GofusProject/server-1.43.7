@@ -1443,7 +1443,7 @@ public class GameClient {
                     case 'c' :
                         if(!player.isMorph()) {
                             if(player.getFight() == null) {
-                                player.Restat_Stats(true);
+                                player.Restat_Stats(false);
                                 SocketManager.GAME_SEND_MESSAGE(player, "Vos caractéristiques ont été réinitialisées.", "2997F1");
                             }
                             else{

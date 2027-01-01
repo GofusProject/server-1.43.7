@@ -4129,12 +4129,20 @@ public class Player {
     public void Restat_Stats(Boolean parcho)
     {
         try {
-            getStats().addOneStat(125, -getStats().getEffect(125));
-            getStats().addOneStat(124, -getStats().getEffect(124));
-            getStats().addOneStat(118, -getStats().getEffect(118));
-            getStats().addOneStat(123, -getStats().getEffect(123));
-            getStats().addOneStat(119, -getStats().getEffect(119));
-            getStats().addOneStat(126, -getStats().getEffect(126));
+            int[] statsToReset = {125, 124, 118, 123, 119, 126};
+            for (int stat : statsToReset) {
+                int statValue = getStats().getEffect(stat);
+                int parchoValue = getStatsParcho().get(stat);
+                int valueToRemove = 0;
+
+                if (parcho) {
+                    valueToRemove = statValue;
+                } else {
+                    valueToRemove = statValue - parchoValue;
+                }
+
+                getStats().addOneStat(stat, -valueToRemove);
+            }
             addCapital((getLevel() - 1) * 5 - get_capital());
             if(parcho) {
                 getStatsParcho().getEffects().clear();
